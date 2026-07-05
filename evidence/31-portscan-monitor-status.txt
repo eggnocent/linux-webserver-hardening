@@ -1,0 +1,18 @@
+● portscan-monitor.service - Final Project Port Scan Monitor with Telegram Alert
+     Loaded: loaded (/etc/systemd/system/portscan-monitor.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-06-28 08:33:25 UTC; 1h 54min ago
+   Main PID: 4628 (bash)
+      Tasks: 4 (limit: 4605)
+     Memory: 3.1M (peak: 5.2M)
+        CPU: 119ms
+     CGroup: /system.slice/portscan-monitor.service
+             ├─4628 bash /home/<REDACTED_USER>/final-project-security/scripts/portscan-monitor.sh enp0s3
+             ├─4633 sudo tcpdump -l -n -tt -i enp0s3 "tcp[tcpflags] & tcp-syn != 0"
+             ├─4634 bash /home/<REDACTED_USER>/final-project-security/scripts/portscan-monitor.sh enp0s3
+             └─4635 tcpdump -l -n -tt -i enp0s3 "tcp[tcpflags] & tcp-syn != 0"
+
+Jun 28 08:33:25 kdi systemd[1]: Started portscan-monitor.service - Final Project Port Scan Monitor with Telegram Alert.
+Jun 28 08:33:25 kdi portscan-monitor.sh[4628]: [+] Starting portscan monitor on interface: enp0s3
+Jun 28 08:33:25 kdi portscan-monitor.sh[4628]: [+] Threshold: 5 TCP SYN packets within 15 seconds
+Jun 28 08:33:25 kdi sudo[4633]:     root : PWD=/ ; USER=root ; COMMAND=/usr/bin/tcpdump -l -n -tt -i enp0s3 'tcp[tcpflags] & tcp-syn != 0'
+Jun 28 08:33:25 kdi sudo[4633]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=0)

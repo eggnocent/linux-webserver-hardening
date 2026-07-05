@@ -1,0 +1,30 @@
+Unique Destination Ports: 5
+Window: 15 seconds
+Action: Logged and Telegram alert triggered
+[2026-06-28 08:30:40] PORT SCAN ALERT
+Time: 2026-06-28 08:30:40
+Hostname: kdi
+Interface: enp0s8
+Source IP: 192.168.56.101
+TCP SYN Count: 5
+Unique Destination Ports: 5
+Window: 15 seconds
+Action: Logged and Telegram alert triggered
+[2026-06-28 08:30:41] PORT SCAN ALERT
+Time: 2026-06-28 08:30:41
+Hostname: kdi
+Interface: enp0s8
+Source IP: 192.168.56.101
+TCP SYN Count: 5
+Unique Destination Ports: 5
+Window: 15 seconds
+Action: Logged and Telegram alert triggered
+[2026-06-28 08:30:41] PORT SCAN ALERT
+Time: 2026-06-28 08:30:41
+Hostname: kdi
+Interface: enp0s8
+Source IP: 192.168.56.101
+TCP SYN Count: 5
+Unique Destination Ports: 5
+Window: 15 seconds
+Action: Logged and Telegram alert triggered

@@ -1,0 +1,23 @@
+● mariadb.service - MariaDB 10.11.13 database server
+     Loaded: loaded (/usr/lib/systemd/system/mariadb.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-06-28 06:34:51 UTC; 35min ago
+       Docs: man:mariadbd(8)
+             https://mariadb.com/kb/en/library/systemd/
+   Main PID: 915 (mariadbd)
+     Status: "Taking your SQL requests now..."
+      Tasks: 9 (limit: 30393)
+     Memory: 111.3M (peak: 114.9M)
+        CPU: 863ms
+     CGroup: /system.slice/mariadb.service
+             └─915 /usr/sbin/mariadbd
+
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] InnoDB: File './ibtmp1' size is now 12.000MiB.
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] InnoDB: log sequence number 46846; transaction id 14
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] Plugin 'FEEDBACK' is disabled.
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] InnoDB: Loading buffer pool(s) from /var/lib/mysql/ib_buffer_pool
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] InnoDB: Buffer pool(s) load completed at 260628  6:34:50
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Warning] You need to use --log-bin to make --expire-logs-days or --binlog-expire-logs-seconds work.
+Jun 28 06:34:50 kdi mariadbd[915]: 2026-06-28  6:34:50 0 [Note] Server socket created on IP: '127.0.0.1'.
+Jun 28 06:34:51 kdi mariadbd[915]: 2026-06-28  6:34:51 0 [Note] /usr/sbin/mariadbd: ready for connections.
+Jun 28 06:34:51 kdi mariadbd[915]: Version: '10.11.13-MariaDB-0ubuntu0.24.04.1'  socket: '/run/mysqld/mysqld.sock'  port: 3306  Ubuntu 24.04
+Jun 28 06:34:51 kdi systemd[1]: Started mariadb.service - MariaDB 10.11.13 database server.

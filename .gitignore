@@ -1,0 +1,14 @@
+*.gpg
+*.tar
+*.tar.gz
+*.zip
+*.env
+*.secret
+*passphrase*
+*.key
+*.pem
+*.log.sensitive
+.config/
+.ssh/
+__pycache__/
+.DS_Store

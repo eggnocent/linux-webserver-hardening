@@ -1,0 +1,21 @@
+● cron.service - Regular background program processing daemon
+     Loaded: loaded (/usr/lib/systemd/system/cron.service; enabled; preset: enabled)
+     Active: active (running) since Fri 2026-07-03 07:12:15 UTC; 6h ago
+       Docs: man:cron(8)
+   Main PID: 942 (cron)
+      Tasks: 1 (limit: 4605)
+     Memory: 612.0K (peak: 2.6M)
+        CPU: 944ms
+     CGroup: /system.slice/cron.service
+             └─942 /usr/sbin/cron -f -P
+
+Jul 03 13:45:01 kdi CRON[32859]: pam_unix(cron:session): session closed for user root
+Jul 03 13:55:01 kdi CRON[33708]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Jul 03 13:55:01 kdi CRON[33709]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Jul 03 13:55:01 kdi CRON[33708]: pam_unix(cron:session): session closed for user root
+Jul 03 14:05:01 kdi CRON[33995]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Jul 03 14:05:01 kdi CRON[33996]: (root) CMD (command -v debian-sa1 > /dev/null && debian-sa1 1 1)
+Jul 03 14:05:01 kdi CRON[33995]: pam_unix(cron:session): session closed for user root
+Jul 03 14:09:01 kdi CRON[34165]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+Jul 03 14:09:01 kdi CRON[34166]: (root) CMD (  [ -x /usr/lib/php/sessionclean ] && if [ ! -d /run/systemd/system ]; then /usr/lib/php/sessionclean; fi)
+Jul 03 14:09:01 kdi CRON[34165]: pam_unix(cron:session): session closed for user root

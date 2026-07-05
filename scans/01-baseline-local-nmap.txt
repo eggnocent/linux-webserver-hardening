@@ -1,0 +1,13 @@
+Starting Nmap 7.94SVN ( https://nmap.org ) at 2026-06-28 07:11 UTC
+Nmap scan report for localhost (127.0.0.1)
+Host is up (0.000068s latency).
+
+PORT     STATE  SERVICE VERSION
+22/tcp   open   ssh     OpenSSH 9.6p1 Ubuntu 3ubuntu13.16 (Ubuntu Linux; protocol 2.0)
+53/tcp   closed domain
+80/tcp   open   http    Apache httpd 2.4.58 ((Ubuntu))
+3306/tcp open   mysql   MySQL 5.5.5-10.11.13-MariaDB-0ubuntu0.24.04.1
+Service Info: OS: Linux; CPE: cpe:/o:linux:linux_kernel
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.47 seconds

@@ -1,0 +1,1 @@
+tcp   LISTEN 0      80            127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=915,fd=24)) uid:110 ino:8776 sk:6 cgroup:/system.slice/mariadb.service <->                                                                                                                                  

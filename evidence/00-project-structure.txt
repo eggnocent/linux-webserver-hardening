@@ -1,0 +1,12 @@
+/home/<REDACTED_USER>/final-project-security
+├── backup-test
+├── configs
+├── docs
+├── evidence
+├── logs
+├── reports
+├── restore-test
+├── scans
+└── scripts
+
+10 directories, 0 files

@@ -1,0 +1,12 @@
+HTTP/1.1 302 Found
+Date: Sun, 28 Jun 2026 07:09:16 GMT
+Server: Apache/2.4.58 (Ubuntu)
+Set-Cookie: security=<REDACTED_SESSION>; path=/; HttpOnly
+Set-Cookie: PHPSESSID=<REDACTED_SESSION>; expires=Mon, 29 Jun 2026 07:09:16 GMT; Max-Age=86400; path=/; HttpOnly; SameSite=Strict
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate
+Pragma: no-cache
+Set-Cookie: PHPSESSID=<REDACTED_SESSION>; expires=Mon, 29 Jun 2026 07:09:16 GMT; Max-Age=86400; path=/; HttpOnly; SameSite=Strict
+Location: login.php
+Content-Type: text/html; charset=UTF-8
+

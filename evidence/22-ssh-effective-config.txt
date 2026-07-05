@@ -1,0 +1,6 @@
+logingracetime 30
+maxauthtries 3
+permitrootlogin no
+pubkeyauthentication yes
+passwordauthentication yes
+x11forwarding no

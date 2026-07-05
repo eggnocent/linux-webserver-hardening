@@ -1,0 +1,19 @@
+● apache2.service - The Apache HTTP Server
+     Loaded: loaded (/usr/lib/systemd/system/apache2.service; enabled; preset: enabled)
+     Active: active (running) since Sun 2026-06-28 06:34:50 UTC; 33min ago
+       Docs: https://httpd.apache.org/docs/2.4/
+   Main PID: 1037 (apache2)
+      Tasks: 6 (limit: 4605)
+     Memory: 18.8M (peak: 19.1M)
+        CPU: 200ms
+     CGroup: /system.slice/apache2.service
+             ├─1037 /usr/sbin/apache2 -k start
+             ├─1044 /usr/sbin/apache2 -k start
+             ├─1045 /usr/sbin/apache2 -k start
+             ├─1046 /usr/sbin/apache2 -k start
+             ├─1047 /usr/sbin/apache2 -k start
+             └─1048 /usr/sbin/apache2 -k start
+
+Jun 28 06:34:49 kdi systemd[1]: Starting apache2.service - The Apache HTTP Server...
+Jun 28 06:34:50 kdi apachectl[1001]: AH00558: apache2: Could not reliably determine the server's fully qualified domain name, using 127.0.1.1. Set the 'ServerName' directive globally to suppress this message
+Jun 28 06:34:50 kdi systemd[1]: Started apache2.service - The Apache HTTP Server.

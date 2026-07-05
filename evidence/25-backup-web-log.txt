@@ -1,0 +1,4 @@
+[2026-06-28 07:53:21] Starting backup from /var/www/html
+[2026-06-28 07:53:24] Archive created at /tmp/web-kdi-20260628-075319.tar.gz
+[2026-06-28 07:53:39] Encrypted backup created at /backup/web/web-kdi-20260628-075319.tar.gz.gpg
+[2026-06-28 07:53:39] Backup finished successfully

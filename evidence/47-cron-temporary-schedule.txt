@@ -1,0 +1,1 @@
+40 15 * * * root HOME=/home/<REDACTED_USER> /home/<REDACTED_USER>/final-project-security/scripts/backup-web-gpg.sh >> /home/<REDACTED_USER>/final-project-security/logs/backup-cron.log 2>&1

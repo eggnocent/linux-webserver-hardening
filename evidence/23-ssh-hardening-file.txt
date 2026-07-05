@@ -1,0 +1,13 @@
+# Final Project Keamanan Data - SSH Hardening
+# Purpose:
+# - Disable direct root login
+# - Keep password login enabled for lab access
+# - Reduce brute-force attempt window
+# - Disable X11 forwarding
+
+PermitRootLogin no
+PasswordAuthentication yes
+PubkeyAuthentication yes
+MaxAuthTries 3
+LoginGraceTime 30
+X11Forwarding no

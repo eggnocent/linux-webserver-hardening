@@ -1,0 +1,26 @@
+Chain INPUT (policy DROP 7 packets, 460 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 ACCEPT     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+2       22  1420 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+3        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+4        0     0 DROP       0    --  !lo    *       127.0.0.0/8          0.0.0.0/0           
+5        0     0 DROP       0    --  *      *       0.0.0.0/8            0.0.0.0/0           
+6        0     0 DROP       0    --  *      *       224.0.0.0/4          0.0.0.0/0           
+7        0     0 DROP       0    --  *      *       240.0.0.0/5          0.0.0.0/0           
+8        0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 5/sec burst 10
+9        0     0 SYN_FLOOD  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp flags:0x17/0x02
+10       0     0 ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 ctstate NEW limit: avg 6/min burst 10
+11       0     0 ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80 ctstate NEW limit: avg 60/sec burst 120
+12       0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 5/min burst 10 LOG flags 0 level 4 prefix "FINALPROJECT-DROP: "
+13       0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 20 packets, 2060 bytes)
+num   pkts bytes target     prot opt in     out     source               destination         
+
+Chain SYN_FLOOD (1 references)
+num   pkts bytes target     prot opt in     out     source               destination         
+1        0     0 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 20/sec burst 40
+2        0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           

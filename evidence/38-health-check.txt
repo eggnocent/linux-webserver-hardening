@@ -1,0 +1,83 @@
+==============================
+ Final Project Health Check
+==============================
+
+[1] System
+Operating System: Ubuntu 24.04 LTS
+          Kernel: Linux 6.8.0-60-generic
+
+[2] Active User
+<REDACTED_USER>
+uid=1000(<REDACTED_USER>) gid=1000(<REDACTED_USER>) groups=1000(<REDACTED_USER>),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),101(lxd)
+
+[3] Listening Ports
+udp   UNCONN 0      0                 127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=675,fd=16)) uid:992 ino:8655 sk:1 cgroup:/system.slice/systemd-resolved.service <-> 
+udp   UNCONN 0      0              127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=675,fd=14)) uid:992 ino:8653 sk:2 cgroup:/system.slice/systemd-resolved.service <-> 
+tcp   LISTEN 0      4096                 0.0.0.0:22        0.0.0.0:*    users:(("sshd",pid=993,fd=3),("systemd",pid=1,fd=80)) ino:7454 sk:5 cgroup:/system.slice/ssh.socket <->           
+tcp   LISTEN 0      4096              127.0.0.54:53        0.0.0.0:*    users:(("systemd-resolve",pid=675,fd=17)) uid:992 ino:8656 sk:6 cgroup:/system.slice/systemd-resolved.service <-> 
+tcp   LISTEN 0      80                 127.0.0.1:3306      0.0.0.0:*    users:(("mariadbd",pid=894,fd=24)) uid:110 ino:8971 sk:7 cgroup:/system.slice/mariadb.service <->                 
+tcp   LISTEN 0      4096           127.0.0.53%lo:53        0.0.0.0:*    users:(("systemd-resolve",pid=675,fd=15)) uid:992 ino:8654 sk:8 cgroup:/system.slice/systemd-resolved.service <-> 
+tcp   LISTEN 0      4096                    [::]:22           [::]:*    users:(("sshd",pid=993,fd=4),("systemd",pid=1,fd=81)) ino:8667 sk:9 cgroup:/system.slice/ssh.socket v6only:1 <->  
+tcp   LISTEN 0      511                        *:80              *:*    users:(("apache2",pid=5131,fd=4),("apache2",pid=1077,fd=4),("apache2",pid=1076,fd=4),("apache2",pid=1075,fd=4),("apache2",pid=1074,fd=4),("apache2",pid=1073,fd=4),("apache2",pid=1020,fd=4)) ino:6840 sk:a cgroup:/system.slice/apache2.service v6only:0 <->
+
+[4] SSH Effective Config
+logingracetime 30
+maxauthtries 3
+permitrootlogin no
+passwordauthentication yes
+x11forwarding no
+
+[5] Firewall Policy
+Chain INPUT (policy DROP 7 packets, 460 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 ACCEPT     0    --  lo     *       0.0.0.0/0            0.0.0.0/0           
+ 2916  180K ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate INVALID
+    0     0 DROP       0    --  !lo    *       127.0.0.0/8          0.0.0.0/0           
+    0     0 DROP       0    --  *      *       0.0.0.0/8            0.0.0.0/0           
+    0     0 DROP       0    --  *      *       224.0.0.0/4          0.0.0.0/0           
+    0     0 DROP       0    --  *      *       240.0.0.0/5          0.0.0.0/0           
+    0     0 ACCEPT     1    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 5/sec burst 10
+    0     0 SYN_FLOOD  6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp flags:0x17/0x02
+    1    84 ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22 ctstate NEW limit: avg 6/min burst 10
+    0     0 ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:80 ctstate NEW limit: avg 60/sec burst 120
+    0     0 LOG        0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 5/min burst 10 LOG flags 0 level 4 prefix "FINALPROJECT-DROP: "
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain OUTPUT (policy ACCEPT 1591 packets, 142K bytes)
+ pkts bytes target     prot opt in     out     source               destination         
+
+Chain SYN_FLOOD (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    0     0 RETURN     0    --  *      *       0.0.0.0/0            0.0.0.0/0            limit: avg 20/sec burst 40
+    0     0 DROP       0    --  *      *       0.0.0.0/0            0.0.0.0/0           
+
+[6] Apache
+active
+
+[7] MariaDB
+active
+
+[8] Cron
+active
+
+[9] Portscan Monitor
+active
+
+[10] Backup Files
+total 3.6M
+drwx------ 2 root root 4.0K Jun 28 07:53 .
+drwxr-xr-x 3 root root 4.0K Jun 28 07:53 ..
+-rw------- 1 root root 3.6M Jun 28 07:53 web-kdi-20260628-075319.tar.gz.gpg
+
+[11] Alert Log
+Source IP: 192.168.56.101
+TCP SYN Count: 5
+Unique Destination Ports: 5
+Window: 15 seconds
+Action: Logged and Telegram alert triggered
+
+Health check completed.

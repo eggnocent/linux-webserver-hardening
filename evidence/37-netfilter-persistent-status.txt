@@ -1,0 +1,13 @@
+● netfilter-persistent.service - netfilter persistent configuration
+     Loaded: loaded (/usr/lib/systemd/system/netfilter-persistent.service; enabled; preset: enabled)
+    Drop-In: /usr/lib/systemd/system/netfilter-persistent.service.d
+             └─iptables.conf
+     Active: active (exited) since Sun 2026-06-28 08:17:36 UTC; 1h 19min ago
+       Docs: man:netfilter-persistent(8)
+   Main PID: 610 (code=exited, status=0/SUCCESS)
+        CPU: 15ms
+
+Jun 28 08:17:36 kdi systemd[1]: Starting netfilter-persistent.service - netfilter persistent configuration...
+Jun 28 08:17:36 kdi netfilter-persistent[626]: run-parts: executing /usr/share/netfilter-persistent/plugins.d/15-ip4tables start
+Jun 28 08:17:36 kdi netfilter-persistent[626]: run-parts: executing /usr/share/netfilter-persistent/plugins.d/25-ip6tables start
+Jun 28 08:17:36 kdi systemd[1]: Finished netfilter-persistent.service - netfilter persistent configuration.
